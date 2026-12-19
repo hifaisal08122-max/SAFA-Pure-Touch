@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAFA PURE TOUCH — NATURAL AND ORGANIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+            english: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FCFBF7',
+              100: '#F7F3E8',
+              200: '#EFE8D5',
+            },
+            forest: {
+              700: '#1F4E38',
+              800: '#163B2A',
+              900: '#0E281C',
+            },
+            earth: {
+              500: '#A66E38',
+              600: '#855325',
+              100: '#F6ECE1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #F8F7FC;
+      color: #16261E;
+      overflow-x: hidden;
+    }
+    .brand-uppercase {
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .action-english {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3E8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5B99E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #855325;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8F7FC] text-stone-900 selection:bg-purple-700 selection:text-white">
+
+  <!-- Toast / Message Banner (replaces alert/confirm) -->
+  <div id="toastBanner" class="fixed top-4 right-4 z-50 hidden max-w-sm w-full transition-all duration-300">
+    <div id="toastInner" class="flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-lg bg-forest-800 text-white border-forest-700">
+      <span id="toastIcon" class="text-lg leading-none mt-0.5">🌿</span>
+      <div class="flex-1 text-sm font-medium leading-snug" id="toastMessage">বার্তা</div>
+      <button type="button" onclick="hideToast()" class="text-white/80 hover:text-white text-sm font-bold px-1 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- Inline Reset Confirmation Modal (replaces browser confirm()) -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-3xl border border-purple-200 shadow-2xl max-w-md w-full p-6">
+      <div class="flex items-center gap-2.5 text-rose-700 font-bold text-lg">
+        <span>♻️</span>
+        <h3 id="confirmResetTitle">সেকশন রিসেট নিশ্চিত করুন</h3>
+      </div>
+      <p id="confirmResetMessage" class="mt-2.5 text-sm text-stone-600 leading-relaxed">
+        আপনি কি এই সেকশনের ডেটা রিসেট করতে চান?
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeConfirmResetModal()" class="px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold cursor-pointer">
+          বাতিল
+        </button>
+        <button type="button" id="confirmResetProceedBtn" class="px-5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer">
+          হ্যাঁ, রিসেট করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="w-full bg-purple-50/90 border-b border-purple-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-purple-600"></span>
+        <span>অর্গানিক বিজনেস কন্ট্রোল প্যানেল</span>
+        <span id="currentDateLabel" class="hidden sm:inline text-stone-400">•</span>
+        <span id="currentDateText" class="hidden sm:inline font-semibold text-purple-900"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="requestResetSection('ALL_APP')" class="px-3 py-1 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold transition cursor-pointer">
+          সব ডেটা রিসেট
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. CENTERED HEADER SECTION -->
+  <header class="w-full bg-gradient-to-b from-purple-100/70 via-[#F8F7FC] to-[#F8F7FC] border-b border-purple-200 pt-7 pb-8 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+      <!-- Strictly centered uppercase English brand title with light purple background & border -->
+      <div class="w-full max-w-2xl rounded-3xl bg-[#F3E8FF] border-2 border-purple-300 shadow-sm px-5 py-4">
+        <h1 class="brand-uppercase w-full text-center text-2xl sm:text-4xl md:text-5xl font-extrabold text-purple-950 tracking-[0.14em] select-all">
+          SAFA PURE TOUCH
+        </h1>
+      </div>
+
+      <!-- Directly underneath: NATURAL AND ORGANIC in English with its own pleasant background -->
+      <div class="mt-3 px-5 py-1.5 rounded-2xl bg-[#DCFCE7] border border-emerald-300 shadow-2xs">
+        <p class="action-english text-sm sm:text-lg font-bold text-emerald-950 tracking-[0.12em] uppercase">
+          NATURAL AND ORGANIC
+        </p>
+      </div>
+
+      <!-- Two Primary Action Buttons in English -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+        <button
+          type="button"
+          onclick="openNewOrderModal()"
+          class="action-english w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-purple-800 hover:bg-purple-900 active:scale-[0.99] text-white font-bold text-xs sm:text-sm uppercase shadow-md shadow-purple-900/15 transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>＋</span>
+          <span>ADD NEW ORDER</span>
+        </button>
+        <button
+          type="button"
+          onclick="openStatementModal()"
+          class="action-english w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100 active:scale-[0.99] text-teal-950 border-2 border-teal-300 font-bold text-xs sm:text-sm uppercase shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>📄</span>
+          <span>ORDER STATEMENT</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-8">
+
+    <!-- 2. ORDER PIPELINE COLUMNS: নতুন অর্ডার | কনফার্ম অর্ডার | কমপ্লিট অর্ডার -->
+    <section aria-labelledby="pipelineHeading" class="rounded-3xl bg-indigo-50/65 border border-indigo-200 p-5 sm:p-6 shadow-xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 id="pipelineHeading" class="text-lg sm:text-xl font-bold text-indigo-950 flex items-center gap-2">
+            <span>📦</span>
+            <span>অর্ডার প্রসেসিং কলাম</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600">
+            নতুন অর্ডার কনফার্ম করুন এবং পার্সেল ও ডেলিভারি সম্পন্ন হলে কমপ্লিট অর্ডারে পাঠান
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="text-xs sm:text-sm bg-white border border-indigo-200 px-3.5 py-1.5 rounded-2xl text-indigo-950 font-medium">
+            কমপ্লিট অর্ডার থেকেই স্টক ও প্রফিট চূড়ান্তভাবে হিসাব হয়
+          </div>
+          <button
+            type="button"
+            onclick="requestResetSection('ORDERS_PIPELINE')"
+            class="px-3.5 py-1.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            ↺ রিসেট
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Column 1: নতুন অর্ডার -->
+        <div class="rounded-3xl bg-[#FFFBEB] border-2 border-amber-200 shadow-xs flex flex-col overflow-hidden">
+          <div class="px-5 py-4 bg-amber-100/90 border-b border-amber-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <h3 class="font-bold text-amber-950 text-base">নতুন অর্ডার</h3>
+            </div>
+            <span id="colCountNew" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-950">0</span>
+          </div>
+          <div id="colBodyNew" class="p-4 space-y-3 min-h-[220px] max-h-[430px] overflow-y-auto flex-1"></div>
+        </div>
+
+        <!-- Column 2: কনফার্ম অর্ডার -->
+        <div class="rounded-3xl bg-[#F0F9FF] border-2 border-sky-200 shadow-xs flex flex-col overflow-hidden">
+          <div class="px-5 py-4 bg-sky-100/90 border-b border-sky-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-sky-600"></span>
+              <h3 class="font-bold text-sky-950 text-base">কনফার্ম অর্ডার</h3>
+            </div>
+            <span id="colCountConfirmed" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-200 text-sky-950">0</span>
+          </div>
+          <div id="colBodyConfirmed" class="p-4 space-y-3 min-h-[220px] max-h-[430px] overflow-y-auto flex-1"></div>
+        </div>
+
+        <!-- Column 3: কমপ্লিট অর্ডার (পার্সেল ও ডেলিভারি সম্পন্ন) -->
+        <div class="rounded-3xl bg-[#ECFDF5] border-2 border-emerald-200 shadow-xs flex flex-col overflow-hidden">
+          <div class="px-5 py-4 bg-emerald-100/90 border-b border-emerald-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+              <div>
+                <h3 class="font-bold text-emerald-950 text-base leading-tight">কমপ্লিট অর্ডার</h3>
+                <p class="text-[11px] text-emerald-800">পার্সেল ও ডেলিভারি সম্পন্ন</p>
+              </div>
+            </div>
+            <span id="colCountCompleted" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-950">0</span>
+          </div>
+          <div id="colBodyCompleted" class="p-4 space-y-3 min-h-[220px] max-h-[430px] overflow-y-auto flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPENSE & TOTAL PROFIT SUMMARY + MONTHLY FINANCE COLUMN -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6" aria-labelledby="expenseFinanceHeading">
+      <!-- Left 8 Cols: দৈনিক খরচ, মাসিক খরচ, বাৎসরিক খরচ, মোট প্রফিট + খরচ যুক্ত করুন -->
+      <div class="xl:col-span-8 rounded-3xl bg-[#FFF7ED] border-2 border-orange-200 shadow-xs p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 id="expenseFinanceHeading" class="text-lg sm:text-xl font-bold text-orange-950 flex items-center gap-2">
+                <span>💰</span>
+                <span>খরচ ও মোট প্রফিটের হিসাব</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600">
+                দৈনিক, মাসিক ও বাৎসরিক খরচ এবং সম্পন্ন অর্ডার থেকে নিট মোট প্রফিট
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="openExpenseModal()"
+                class="px-4 py-2 rounded-2xl bg-orange-700 hover:bg-orange-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>＋</span>
+                <span>খরচ যুক্ত করুন</span>
+              </button>
+              <button
+                type="button"
+                onclick="requestResetSection('EXPENSES')"
+                class="px-3.5 py-2 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+              >
+                ↺ রিসেট
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-white border border-orange-200 p-4">
+              <div class="text-xs font-semibold text-stone-500">দৈনিক খরচ</div>
+              <div id="statDailyExpense" class="mt-1.5 text-xl sm:text-2xl font-bold text-stone-900">৳০</div>
+              <div class="mt-1 text-[11px] text-stone-500">আজকের তারিখের খরচ</div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-orange-200 p-4">
+              <div class="text-xs font-semibold text-stone-500">মাসিক খরচ</div>
+              <div id="statMonthlyExpense" class="mt-1.5 text-xl sm:text-2xl font-bold text-stone-900">৳০</div>
+              <div id="statCurrentMonthLabel" class="mt-1 text-[11px] text-stone-500">চলতি মাস</div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-orange-200 p-4">
+              <div class="text-xs font-semibold text-stone-500">বাৎসরিক খরচ</div>
+              <div id="statYearlyExpense" class="mt-1.5 text-xl sm:text-2xl font-bold text-stone-900">৳০</div>
+              <div id="statCurrentYearLabel" class="mt-1 text-[11px] text-stone-500">চলতি বছর</div>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-800 text-white p-4 shadow-xs">
+              <div class="text-xs font-semibold text-emerald-100/90">মোট প্রফিট (নিট)</div>
+              <div id="statNetProfit" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white">৳০</div>
+              <div id="statGrossProfitSub" class="mt-1 text-[11px] text-emerald-100/80">বিক্রয় লাভ - মোট খরচ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Expense Entries -->
+        <div class="mt-6 pt-4 border-t border-orange-200/80">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-bold text-stone-800">সাম্প্রতিক খরচের তালিকা</h3>
+            <span id="totalExpenseCountBadge" class="text-xs text-stone-600 font-medium">০টি এন্ট্রি</span>
+          </div>
+          <div id="recentExpensesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: ফাইন্যান্স কলাম (জানুয়ারি থেকে ডিসেম্বর প্রতিটি মাসের হিসাব) -->
+      <div class="xl:col-span-4 rounded-3xl bg-[#F3E8FF]/65 border-2 border-purple-200 shadow-xs p-5 sm:p-6 flex flex-col">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-purple-950 flex items-center gap-2">
+              <span>📊</span>
+              <span>ফাইন্যান্স (মাসিক হিসাব)</span>
+            </h2>
+            <p class="text-xs text-stone-600">
+              জানুয়ারি থেকে ডিসেম্বর প্রতিটি মাসে কত টাকা বিক্রি, লাভ, খরচ ও ব্যালেন্স আছে
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="requestResetSection('MONTHLY_FINANCE')"
+            class="px-3 py-1.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition shrink-0 cursor-pointer"
+          >
+            ↺ রিসেট
+          </button>
+        </div>
+
+        <div id="monthlyFinanceList" class="space-y-2 flex-1 max-h-[420px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- 4. ALL ORDERS VIEW WITH SEARCH BUTTON & STATUS COUNT TABS -->
+    <section class="rounded-3xl bg-[#F0FDFA] border-2 border-teal-200 shadow-xs p-5 sm:p-6" aria-labelledby="allOrdersHeading">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-teal-200/80">
+        <div>
+          <h2 id="allOrdersHeading" class="text-lg sm:text-xl font-bold text-teal-950 flex items-center gap-2">
+            <span>📋</span>
+            <span>সকল অর্ডার তালিকা ও সার্চ</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600">
+            সব অর্ডার একসাথে দেখুন, নাম/নাম্বার/পণ্য দিয়ে সার্চ করুন এবং ক্যাটাগরি অনুযায়ী সংখ্যা যাচাই করুন
+          </p>
+        </div>
+
+        <!-- Search Input + Search Button + Reset Button -->
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              id="orderSearchInput"
+              type="text"
+              onkeydown="if(event.key==='Enter') applyOrderSearch()"
+              placeholder="কাস্টমার, নাম্বার বা পণ্য খুঁজুন..."
+              class="w-full rounded-2xl border border-teal-300 bg-white px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="applyOrderSearch()"
+            class="px-4 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+          >
+            <span>🔍</span>
+            <span>সার্চ বাটন</span>
+          </button>
+          <button
+            type="button"
+            onclick="clearOrderSearch()"
+            class="px-3 py-2.5 rounded-2xl bg-white hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs font-semibold transition shrink-0 cursor-pointer"
+            title="সার্চ রিসেট"
+          >
+            ক্লিয়ার
+          </button>
+          <button
+            type="button"
+            onclick="requestResetSection('ALL_ORDERS')"
+            class="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition shrink-0 cursor-pointer"
+          >
+            ↺ রিসেট
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs with Exact Counts -->
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          id="filterTab-ALL"
+          onclick="setOrderFilter('ALL')"
+          class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 cursor-pointer"
+        >
+          <span>সকল অর্ডার</span>
+          <span id="countTabAll" class="px-2 py-0.5 rounded-full text-xs bg-black/10">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="filterTab-NEW"
+          onclick="setOrderFilter('NEW')"
+          class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 cursor-pointer"
+        >
+          <span>নতুন অর্ডার</span>
+          <span id="countTabNew" class="px-2 py-0.5 rounded-full text-xs bg-black/10">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="filterTab-CONFIRMED"
+          onclick="setOrderFilter('CONFIRMED')"
+          class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 cursor-pointer"
+        >
+          <span>কনফার্ম অর্ডার</span>
+          <span id="countTabConfirmed" class="px-2 py-0.5 rounded-full text-xs bg-black/10">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="filterTab-COMPLETED"
+          onclick="setOrderFilter('COMPLETED')"
+          class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 cursor-pointer"
+        >
+          <span>সম্পন্ন অর্ডার</span>
+          <span id="countTabCompleted" class="px-2 py-0.5 rounded-full text-xs bg-black/10">0</span>
+        </button>
+      </div>
+
+      <!-- Active Filter Summary Bar -->
+      <div id="filterSummaryText" class="mt-3 text-xs sm:text-sm font-medium text-teal-950 bg-white border border-teal-200 rounded-2xl px-4 py-2.5"></div>
+
+      <!-- Responsive Orders Table -->
+      <div class="mt-4 overflow-x-auto rounded-2xl border border-teal-200 bg-white">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="bg-teal-100/70 text-teal-950 text-xs uppercase border-b border-teal-200">
+              <th class="py-3 px-4 font-bold">অর্ডার আইডি ও তারিখ</th>
+              <th class="py-3 px-4 font-bold">কাস্টমার তথ্য</th>
+              <th class="py-3 px-4 font-bold">পণ্য ও পরিমাণ</th>
+              <th class="py-3 px-4 font-bold">মোট টাকা ও লাভ</th>
+              <th class="py-3 px-4 font-bold">স্ট্যাটাস</th>
+              <th class="py-3 px-4 font-bold text-right">অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="allOrdersTableBody" class="divide-y divide-teal-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. স্টোর (STORE MANAGEMENT) SECTION WITH 3 PARTS -->
+    <section class="rounded-3xl bg-[#FDF2F8]/60 border-2 border-pink-200 shadow-xs p-5 sm:p-7 space-y-8" aria-labelledby="storeMainHeading">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-pink-200 pb-4">
+        <div>
+          <h2 id="storeMainHeading" class="text-xl sm:text-2xl font-extrabold text-pink-950 flex items-center gap-2">
+            <span>🏪</span>
+            <span>স্টোর ম্যানেজমেন্ট (৩টি অংশ)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600">
+            বর্তমান স্টক ও লিটার/কেজি প্যাক পরিমাণ, খালি হওয়া পণ্য ও বিক্রির হিসাব এবং স্টোরে নতুন পণ্য যুক্ত করার ব্যবস্থা
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#addStoreProductForm" class="px-4 py-2 rounded-2xl bg-purple-800 hover:bg-purple-900 text-white text-xs sm:text-sm font-semibold transition">
+            ＋ ৩য় অংশ: নতুন পণ্য যুক্ত করুন
+          </a>
+          <button
+            type="button"
+            onclick="requestResetSection('STORE_ALL')"
+            class="px-3.5 py-2 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            ↺ স্টোর রিসেট
+          </button>
+        </div>
+      </div>
+
+      <!-- PART 1: বর্তমান স্টক তালিকা (পিস, কেজি ও লিটার পরিমাণ + ১লি/২লি/৫লি ও ১কেজি/২কেজি/৫কেজি পিস হিসাব) -->
+      <div class="rounded-3xl bg-[#ECFDF5] border-2 border-emerald-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-white mb-1">
+              ১ম অংশ
+            </span>
+            <h3 class="text-lg font-bold text-emerald-950">বর্তমান স্টক তালিকা (পিস, কেজি ও লিটার পরিমাণসহ)</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="storeActiveItemsBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-900">
+              ০টি পণ্য স্টকে আছে
+            </span>
+            <button
+              type="button"
+              onclick="requestResetSection('STORE_PART_1')"
+              class="px-3 py-1 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer"
+            >
+              ↺ রিসেট
+            </button>
+          </div>
+        </div>
+
+        <!-- Size/Pack Breakdown Strip (1L, 2L, 5L, 1kg, 2kg, 5kg etc. piece counts) -->
+        <div id="packVariantBreakdownBar" class="mb-4 rounded-2xl bg-white border border-emerald-200 p-3.5">
+          <div id="packVariantChips" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+
+        <div id="storeStockGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+        <!-- নিচে ছোট করে লেখা মোট স্টকে টাকার পরিমাণ ও প্রফিট আলাদা লাইনে -->
+        <div class="mt-5 pt-3 border-t border-emerald-200 text-xs sm:text-sm text-stone-800 bg-white/90 rounded-2xl px-4 py-3 space-y-1">
+          <div id="stockBottomSummaryValue" class="font-bold text-emerald-950">
+            মোট স্টকে মাল আছে: ৳০ (ক্রয়মূল্য)
+          </div>
+          <div id="stockBottomSummaryProfit" class="font-bold text-purple-900">
+            মোট প্রফিট: ৳০
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: খালি হওয়া পণ্য, মোট কতটি বিক্রি হয়েছে, প্রফিট কত হয়েছে, মূল টাকা কত হয়েছে -->
+      <div class="rounded-3xl bg-[#FEF9C3]/65 border-2 border-amber-300 p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-700 text-white mb-1">
+              ২য় অংশ
+            </span>
+            <h3 class="text-lg font-bold text-amber-950">খালি হওয়া পণ্য ও বিক্রির হিসাব</h3>
+          </div>
+          <button
+            type="button"
+            onclick="requestResetSection('STORE_PART_2')"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer"
+          >
+            ↺ রিসেট
+          </button>
+        </div>
+
+        <!-- 4 Summary Cards: Sold Count, Total Sold Money, Profit (on clean layout), Principal/Base Money -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div class="rounded-2xl bg-white border border-amber-200 p-4">
+            <div class="text-xs font-semibold text-stone-500">মোট কতটি বিক্রি হয়েছে</div>
+            <div id="salesTotalUnitsSold" class="mt-1 text-xl sm:text-2xl font-extrabold text-amber-950">০ পিস</div>
+            <div id="salesTotalSoldAmount" class="text-xs font-bold text-teal-800 mt-1">মোট বিক্রয়: ৳০</div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-amber-200 p-4">
+            <div class="text-xs font-semibold text-stone-500">মূল টাকা কত হয়েছে</div>
+            <div id="salesPrincipalSoldAmount" class="mt-1 text-xl sm:text-2xl font-extrabold text-stone-900">৳০</div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-emerald-200 p-4 sm:col-span-2 lg:col-span-2">
+            <div class="text-xs font-semibold text-emerald-800">প্রফিট কত হয়েছে</div>
+            <div id="salesTotalProfitAmount" class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-700">৳০</div>
+          </div>
+        </div>
+
+        <!-- Out-of-stock / Depleted Items -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h4 class="text-sm font-bold text-stone-800 flex items-center gap-2">
+              <span>⚠️</span>
+              <span>খালি হওয়া পণ্য</span>
+            </h4>
+            <button
+              type="button"
+              onclick="requestResetSection('STORE_DEPLETED_ITEMS')"
+              class="px-3 py-1 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer"
+            >
+              ↺ রিসেট
+            </button>
+          </div>
+          <div id="depletedProductsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- PART 3: নতুন পণ্য যুক্ত করুন স্টোরে (ক্রয়মূল্য, বিক্রয়মূল্য ও প্রফিট আলাদা লাইনে) -->
+      <div id="addStoreProductForm" class="rounded-3xl bg-[#EDE9FE] border-2 border-purple-300 text-purple-950 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-800 text-white mb-1">
+              ৩য় অংশ
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-purple-950">নতুন পণ্য যুক্ত করুন স্টোরে</h3>
+          </div>
+          <button
+            type="button"
+            onclick="requestResetSection('STORE_PART_3_FORM')"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer"
+          >
+            ↺ ফর্ম রিসেট
+          </button>
+        </div>
+
+        <form id="storeAddProductFormEl" onsubmit="handleAddStoreProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-purple-950 mb-1">পণ্যের নাম *</label>
+            <input
+              id="newProdName"
+              type="text"
+              required
+              placeholder="যেমন: সুন্দরবনের খাঁটি মধু / অর্গানিক সরিষার তেল"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">ক্যাটাগরি / পরিমাপের ধরণ *</label>
+            <select
+              id="newProdUnitType"
+              onchange="updateNewProductPackSuggestions()"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="liter">লিটার (Liter — ১লি, ২লি, ৫লি)</option>
+              <option value="kg">কেজি (KG — ১কেজি, ২কেজি, ৫কেজি)</option>
+              <option value="gram">গ্রাম (Gram — ১০০ গ্রাম, ২৫০ গ্রাম, ৫০০ গ্রাম)</option>
+              <option value="piece">পিস (Piece)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">প্যাক / বোতল সাইজ *</label>
+            <input
+              id="newProdPackLabel"
+              type="text"
+              required
+              value="১ লিটার"
+              placeholder="যেমন: ১ লিটার, ২ লিটার, ৫ লিটার, ১ কেজি, ৫০০ গ্রাম"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">কয় পিস যুক্ত করবেন *</label>
+            <input
+              id="newProdPieces"
+              type="number"
+              min="0"
+              step="1"
+              required
+              value="10"
+              oninput="recalculateNewProductProfit()"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">প্রতি প্যাকের পরিমাণ (কেজি বা লিটার)</label>
+            <input
+              id="newProdUnitValue"
+              type="number"
+              min="0"
+              step="0.05"
+              value="1"
+              oninput="autoFormatPackLabelFromValue('unit')"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">প্রতি প্যাকের পরিমাণ (গ্রাম)</label>
+            <input
+              id="newProdGramValue"
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              placeholder="যেমন: 250, 500, 1000"
+              oninput="autoFormatPackLabelFromValue('gram')"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">ক্রয়মূল্য (প্রতি প্যাক/পিস ৳) *</label>
+            <input
+              id="newProdCostPrice"
+              type="number"
+              min="0"
+              step="1"
+              required
+              placeholder="যেমন: ২০০"
+              oninput="recalculateNewProductProfit()"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-950 mb-1">বিক্রয়মূল্য (প্রতি প্যাক/পিস ৳) *</label>
+            <input
+              id="newProdSellPrice"
+              type="number"
+              min="0"
+              step="1"
+              required
+              placeholder="যেমন: ২৯০"
+              oninput="recalculateNewProductProfit()"
+              class="w-full rounded-2xl bg-white border border-purple-200 text-stone-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+
+          <!-- প্রফিট আলাদা লাইনে -->
+          <div class="sm:col-span-2 lg:col-span-4 rounded-2xl bg-white border border-purple-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-purple-950">প্রফিট (প্রতি প্যাক/পিস ও মোট পিস অনুযায়ী):</div>
+              <div id="newProdProfitLine" class="mt-0.5 text-sm sm:text-base font-extrabold text-emerald-700">
+                প্রফিট: প্রতিটিতে ৳০ • মোট স্টকে ৳০
+              </div>
+            </div>
+            <div class="w-full sm:w-44">
+              <label class="block text-[11px] font-bold text-stone-600 mb-0.5">প্রফিট (১টিতে ৳ - এডিটেবল)</label>
+              <input
+                id="newProdProfitPerUnit"
+                type="number"
+                step="1"
+                value="0"
+                oninput="recalculateNewProductProfit(true)"
+                class="w-full rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-bold px-3 py-1.5 text-sm focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="text-purple-900/80 font-semibold">প্যাক টেমপ্লেট:</span>
+              <button type="button" onclick="setQuickPack('১ লিটার', 1, 'liter')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">১ লিটার</button>
+              <button type="button" onclick="setQuickPack('২ লিটার', 2, 'liter')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">২ লিটার</button>
+              <button type="button" onclick="setQuickPack('৫ লিটার', 5, 'liter')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">৫ লিটার</button>
+              <button type="button" onclick="setQuickPack('১ কেজি', 1, 'kg')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">১ কেজি</button>
+              <button type="button" onclick="setQuickPack('২ কেজি', 2, 'kg')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">২ কেজি</button>
+              <button type="button" onclick="setQuickPack('৫ কেজি', 5, 'kg')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">৫ কেজি</button>
+              <button type="button" onclick="setQuickPack('৫০০ গ্রাম', 0.5, 'gram', 500)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 border border-purple-200 text-purple-950 font-semibold cursor-pointer">৫০০ গ্রাম</button>
+            </div>
+
+            <button
+              type="submit"
+              class="px-6 py-3 rounded-2xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-sm shadow-md transition cursor-pointer"
+            >
+              ＋ স্টোরে পণ্য যুক্ত করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: ADD NEW ORDER (কাস্টমারের নাম, নাম্বার, অ্যাড্রেস, কি পণ্য এবং কয় পিস, কয় কেজি) -->
+  <div id="newOrderModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-purple-200 shadow-2xl max-w-xl w-full p-6 my-8">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3.5">
+        <div>
+          <h3 class="text-lg font-extrabold text-purple-950 flex items-center gap-2">
+            <span>🛍️</span>
+            <span>নতুন অর্ডার যুক্ত করুন</span>
+          </h3>
+          <p class="text-xs text-stone-500">কাস্টমারের তথ্য, পণ্য, পিস ও কেজি/লিটার পরিমাণ দিন</p>
+        </div>
+        <button type="button" onclick="closeNewOrderModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form id="newOrderFormEl" onsubmit="handleCreateOrder(event)" class="mt-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">কাস্টমারের নাম *</label>
+            <input
+              id="orderCustomerName"
+              type="text"
+              required
+              placeholder="যেমন: তানভীর আহমেদ"
+              class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">মোবাইল নাম্বার *</label>
+            <input
+              id="orderCustomerPhone"
+              type="tel"
+              required
+              placeholder="যেমন: 01711-000000"
+              class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">ডেলিভারি অ্যাড্রেস *</label>
+          <textarea
+            id="orderCustomerAddress"
+            rows="2"
+            required
+            placeholder="বাড়ি/রোড/এলাকা/জেলা লিখুন..."
+            class="w-full rounded-2xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-1">
+            <label class="block text-xs font-bold text-stone-700 mb-1">কি পণ্য *</label>
+            <select
+              id="orderProductSelect"
+              onchange="onOrderProductChange()"
+              class="w-full rounded-2xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+            ></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">কয় পিস *</label>
+            <input
+              id="orderPieces"
+              type="number"
+              min="1"
+              step="1"
+              required
+              value="1"
+              oninput="onOrderPiecesChange()"
+              class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">কয় কেজি / পরিমাণ</label>
+            <input
+              id="orderWeightKg"
+              type="number"
+              min="0"
+              step="0.05"
+              value="1"
+              oninput="recalculateOrderEstimate()"
+              class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+            />
+          </div>
+        </div>
+
+        <!-- Custom product name fallback if user selects custom -->
+        <div id="customProductNameWrap" class="hidden">
+          <label class="block text-xs font-bold text-stone-700 mb-1">নিজস্ব পণ্যের নাম লিখুন *</label>
+          <input
+            id="orderCustomProductName"
+            type="text"
+            placeholder="পণ্যের নাম লিখুন"
+            oninput="recalculateOrderEstimate()"
+            class="w-full rounded-2xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl bg-purple-50/80 border border-purple-200 p-3.5">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">মোট বিক্রয় টাকা (৳)</label>
+            <input
+              id="orderTotalAmountInput"
+              type="number"
+              min="0"
+              step="1"
+              required
+              oninput="recalculateOrderEstimate(true)"
+              class="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-sm font-bold text-purple-950"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">মূল ক্রয়মূল্য (৳)</label>
+            <input
+              id="orderCostAmountInput"
+              type="number"
+              min="0"
+              step="1"
+              oninput="recalculateOrderEstimate(true)"
+              class="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-sm font-bold text-stone-800"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-800 mb-1">আনুমানিক লাভ (৳)</label>
+            <div id="orderEstimatedProfitPreview" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-extrabold text-sm">
+              ৳০
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeNewOrderModal()" class="px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold cursor-pointer">
+            বাতিল
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-2xl bg-purple-800 hover:bg-purple-900 text-white text-sm font-bold shadow-md cursor-pointer">
+            অর্ডার সেভ করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD EXPENSE (খরচ যুক্ত করুন) -->
+  <div id="expenseModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-3xl border border-orange-200 shadow-2xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-orange-950">খরচ যুক্ত করুন</h3>
+        <button type="button" onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form id="expenseFormEl" onsubmit="handleAddExpense(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">খরচের বিবরণ *</label>
+          <input
+            id="expenseTitleInput"
+            type="text"
+            required
+            placeholder="যেমন: পার্সেল প্যাকেজিং / কুরিয়ার চার্জ / পরিবহন"
+            class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">টাকার পরিমাণ (৳) *</label>
+            <input
+              id="expenseAmountInput"
+              type="number"
+              min="1"
+              step="1"
+              required
+              placeholder="যেমন: 250"
+              class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">তারিখ *</label>
+            <input
+              id="expenseDateInput"
+              type="date"
+              required
+              class="w-full rounded-2xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold cursor-pointer">
+            বাতিল
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-2xl bg-orange-700 hover:bg-orange-800 text-white text-sm font-bold cursor-pointer">
+            খরচ সংরক্ষণ করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ORDER STATEMENT (অর্ডারের স্টেটমেন্ট) -->
+  <div id="statementModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-teal-200 shadow-2xl max-w-3xl w-full p-6 my-8">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3.5">
+        <div>
+          <h3 class="action-english text-lg font-extrabold text-teal-950 uppercase">ORDER STATEMENT — SAFA PURE TOUCH</h3>
+          <p class="text-xs text-stone-500">নতুন, কনফার্ম ও কমপ্লিট অর্ডার এবং মোট আর্থিক সারসংক্ষেপ</p>
+        </div>
+        <button type="button" onclick="closeStatementModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="statementModalBody" class="mt-4 space-y-4 max-h-[70vh] overflow-y-auto pr-1 text-sm"></div>
+
+      <div class="mt-5 pt-3 border-t border-stone-200 flex justify-end">
+        <button type="button" onclick="closeStatementModal()" class="px-5 py-2 rounded-2xl bg-teal-800 hover:bg-teal-900 text-white text-sm font-bold cursor-pointer">
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    const STORAGE_KEY = 'safa_pure_touch_state_v2';
+
+    const BENGALI_MONTHS = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল',
+      'মে', 'জুন', 'জুলাই', 'আগস্ট',
+      'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+
+    const bnFormatter = new Intl.NumberFormat('bn-BD');
+
+    function formatBDT(amount) {
+      const num = Number(amount) || 0;
+      const sign = num < 0 ? '-' : '';
+      return `${sign}৳${bnFormatter.format(Math.abs(Math.round(num)))}`;
+    }
+
+    function formatQty(val) {
+      const num = Number(val) || 0;
+      return bnFormatter.format(Number(num.toFixed(2)));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMonthOffsetISO(monthsBack) {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth() - monthsBack, 10);
+      const y = target.getFullYear();
+      const m = String(target.getMonth() + 1).padStart(2, '0');
+      const d = String(target.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatBengaliDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      const year = bnFormatter.format(Number(parts[0]));
+      const monthName = BENGALI_MONTHS[Number(parts[1]) - 1] || parts[1];
+      const day = bnFormatter.format(Number(parts[2]));
+      return `${day} ${monthName}, ${year}`;
+    }
+
+    function createInitialData() {
+      const today = getTodayISO();
+      const lastMonth = getMonthOffsetISO(1);
+      const twoMonthsAgo = getMonthOffsetISO(2);
+
+      return {
+        products: [
+          {
+            id: 'PRD-101',
+            name: 'সুন্দরবনের খাঁটি মধু (১ কেজি প্যাক)',
+            unitType: 'kg',
+            packLabel: '১ কেজি',
+            unitValue: 1,
+            pieces: 12,
+            costPrice: 620,
+            sellPrice: 880
+          },
+          {
+            id: 'PRD-102',
+            name: 'অর্গানিক চাল / আটা (২ কেজি প্যাক)',
+            unitType: 'kg',
+            packLabel: '২ কেজি',
+            unitValue: 2,
+            pieces: 7,
+            costPrice: 240,
+            sellPrice: 320
+          },
+          {
+            id: 'PRD-103',
+            name: 'খাঁটি সরিষার তেল (১ লিটার বোতল)',
+            unitType: 'liter',
+            packLabel: '১ লিটার',
+            unitValue: 1,
+            pieces: 15,
+            costPrice: 210,
+            sellPrice: 290
+          },
+          {
+            id: 'PRD-104',
+            name: 'খাঁটি সরিষার তেল (২ লিটার জার)',
+            unitType: 'liter',
+            packLabel: '২ লিটার',
+            unitValue: 2,
+            pieces: 6,
+            costPrice: 410,
+            sellPrice: 565
+          },
+          {
+            id: 'PRD-105',
+            name: 'খাঁটি সরিষার তেল (৫ লিটার জার)',
+            unitType: 'liter',
+            packLabel: '৫ লিটার',
+            unitValue: 5,
+            pieces: 4,
+            costPrice: 1020,
+            sellPrice: 1380
+          },
+          {
+            id: 'PRD-106',
+            name: 'অর্গানিক গাওয়া ঘি (৫ কেজি জার)',
+            unitType: 'kg',
+            packLabel: '৫ কেজি',
+            unitValue: 5,
+            pieces: 3,
+            costPrice: 4800,
+            sellPrice: 6200
+          },
+          {
+            id: 'PRD-107',
+            name: 'অর্গানিক কালোজিরা তেল (খালি স্টক)',
+            unitType: 'liter',
+            packLabel: '১ লিটার',
+            unitValue: 1,
+            pieces: 0,
+            costPrice: 700,
+            sellPrice: 980
+          }
+        ],
+        orders: [
+          {
+            id: 'ORD-5001',
+            date: today,
+            customerName: 'নাজমুল হাসান',
+            phone: '01712-345678',
+            address: 'বাড়ি ১২, রোড ৪, ধানমন্ডি, ঢাকা',
+            productId: 'PRD-101',
+            productName: 'সুন্দরবনের খাঁটি মধু (১ কেজি প্যাক)',
+            pieces: 2,
+            weightKg: 2,
+            totalAmount: 1760,
+            costTotal: 1240,
+            profitAmount: 520,
+            status: 'NEW',
+            stockDeducted: false
+          },
+          {
+            id: 'ORD-5002',
+            date: today,
+            customerName: 'ফারজানা ইয়াসমিন',
+            phone: '01819-223344',
+            address: 'ফ্ল্যাট ৪বি, উত্তরা সেক্টর ৭, ঢাকা',
+            productId: 'PRD-103',
+            productName: 'খাঁটি সরিষার তেল (১ লিটার বোতল)',
+            pieces: 3,
+            weightKg: 3,
+            totalAmount: 870,
+            costTotal: 630,
+            profitAmount: 240,
+            status: 'CONFIRMED',
+            stockDeducted: false
+          },
+          {
+            id: 'ORD-5003',
+            date: today,
+            customerName: 'রফিকুল ইসলাম',
+            phone: '01911-889900',
+            address: 'নাসিরাবাদ হাউজিং, চট্টগ্রাম',
+            productId: 'PRD-102',
+            productName: 'অর্গানিক চাল / আটা (২ কেজি প্যাক)',
+            pieces: 2,
+            weightKg: 4,
+            totalAmount: 640,
+            costTotal: 480,
+            profitAmount: 160,
+            status: 'COMPLETED',
+            stockDeducted: true
+          },
+          {
+            id: 'ORD-5004',
+            date: lastMonth,
+            customerName: 'সাবিনা আক্তার',
+            phone: '01677-554433',
+            address: 'জিন্দাবাজার, সিলেট',
+            productId: 'PRD-104',
+            productName: 'খাঁটি সরিষার তেল (২ লিটার জার)',
+            pieces: 2,
+            weightKg: 4,
+            totalAmount: 1130,
+            costTotal: 820,
+            profitAmount: 310,
+            status: 'COMPLETED',
+            stockDeducted: true
+          },
+          {
+            id: 'ORD-5005',
+            date: twoMonthsAgo,
+            customerName: 'মাহমুদুর রহমান',
+            phone: '01555-667788',
+            address: 'শেখপাড়া, খুলনা',
+            productId: 'PRD-101',
+            productName: 'সুন্দরবনের খাঁটি মধু (১ কেজি প্যাক)',
+            pieces: 1,
+            weightKg: 1,
+            totalAmount: 880,
+            costTotal: 620,
+            profitAmount: 260,
+            status: 'COMPLETED',
+            stockDeducted: true
+          }
+        ],
+        expenses: [
+          {
+            id: 'EXP-901',
+            title: 'পার্সেল কার্টন ও বাবল র‍্যাপ',
+            amount: 180,
+            date: today
+          },
+          {
+            id: 'EXP-902',
+            title: 'কুরিয়ার ডেলিভারি চার্জ',
+            amount: 240,
+            date: lastMonth
+          },
+          {
+            id: 'EXP-903',
+            title: 'মাসিক স্টোর প্যাকেজিং ও লেবেল',
+            amount: 450,
+            date: twoMonthsAgo
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialData();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return createInitialData();
+        return {
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+        };
+      } catch (err) {
+        return createInitialData();
+      }
+    }
+
+    let appState = loadState();
+    let activeOrderFilter = 'ALL';
+    let appliedSearchQuery = '';
+    let pendingResetKey = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('ব্রাউজার স্টোরেজে ডেটা সংরক্ষণে সমস্যা হয়েছে।', 'error');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message, type = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const inner = document.getElementById('toastInner');
+      const icon = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMessage');
+
+      msgEl.textContent = message;
+      if (type === 'error') {
+        inner.className = 'flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-lg bg-rose-800 text-white border-rose-700';
+        icon.textContent = '⚠️';
+      } else {
+        inner.className = 'flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-lg bg-forest-800 text-white border-forest-700';
+        icon.textContent = '🌿';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        hideToast();
+      }, 3400);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    const RESET_META = {
+      ALL_APP: {
+        title: 'সম্পূর্ণ অ্যাপ রিসেট করুন',
+        msg: 'সব অর্ডার, খরচ, ফাইন্যান্স হিসাব ও স্টোরের পণ্য ডিফল্ট ডেটায় রিসেট হয়ে যাবে। আপনি কি নিশ্চিত?'
+      },
+      ORDERS_PIPELINE: {
+        title: 'অর্ডার প্রসেসিং কলাম রিসেট',
+        msg: 'নতুন, কনফার্ম ও কমপ্লিট অর্ডারের সব তালিকা খালি হয়ে যাবে। আপনি কি নিশ্চিত?'
+      },
+      EXPENSES: {
+        title: 'খরচ ও প্রফিটের হিসাব রিসেট',
+        msg: 'সব খরচের এন্ট্রি মুছে যাবে এবং দৈনিক/মাসিক/বাৎসরিক খরচ শূন্য হয়ে যাবে। আপনি কি নিশ্চিত?'
+      },
+      MONTHLY_FINANCE: {
+        title: 'মাসিক ফাইন্যান্স হিসাব রিসেট',
+        msg: 'মাসিক ফাইন্যান্সের ভিত্তি হিসেবে অর্ডার ও খরচের হিসাব রিসেট করতে চান?'
+      },
+      ALL_ORDERS: {
+        title: 'সকল অর্ডার তালিকা রিসেট',
+        msg: 'সার্চ ফিল্টার ও সকল অর্ডারের তালিকা রিসেট হয়ে যাবে। আপনি কি নিশ্চিত?'
+      },
+      STORE_ALL: {
+        title: 'সম্পূর্ণ স্টোর ম্যানেজমেন্ট রিসেট',
+        msg: 'স্টোরের ১ম, ২য় ও ৩য় অংশের সব পণ্য রিসেট হয়ে যাবে। আপনি কি নিশ্চিত?'
+      },
+      STORE_PART_1: {
+        title: 'স্টোর ১ম অংশ (বর্তমান স্টক) রিসেট',
+        msg: 'বর্তমান স্টকের সব পণ্যের পিস সংখ্যা শূন্য (০) হয়ে যাবে। আপনি কি নিশ্চিত?'
+      },
+      STORE_PART_2: {
+        title: 'স্টোর ২য় অংশ (খালি পণ্য ও বিক্রির হিসাব) রিসেট',
+        msg: 'খালি হওয়া পণ্যের রিস্টক স্ট্যাটাস ও সম্পন্ন বিক্রির হিসাব রিসেট করতে চান?'
+      },
+      STORE_DEPLETED_ITEMS: {
+        title: 'খালি হওয়া পণ্য রিসেট করুন',
+        msg: 'খালি হওয়া সব পণ্য রিস্টক (১ পিস করে) করতে চান? আপনি কি নিশ্চিত?'
+      },
+      STORE_PART_3_FORM: {
+        title: '৩য় অংশের ফর্ম রিসেট',
+        msg: 'নতুন পণ্য যুক্ত করার ফর্মের সব ঘর ডিফল্ট অবস্থায় ফিরিয়ে আনতে চান?'
+      }
+    };
+
+    function requestResetSection(key) {
+      pendingResetKey = key;
+      const meta = RESET_META[key] || {
+        title: 'রিসেট নিশ্চিত করুন',
+        msg: 'আপনি কি এই সেকশনটি রিসেট করতে চান?'
+      };
+      document.getElementById('confirmResetTitle').textContent = meta.title;
+      document.getElementById('confirmResetMessage').textContent = meta.msg;
+
+      const proceedBtn = document.getElementById('confirmResetProceedBtn');
+      proceedBtn.onclick = () => {
+        executeResetSection(pendingResetKey);
+        closeConfirmResetModal();
+      };
+
+      const modal = document.getElementById('confirmResetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmResetModal() {
+      pendingResetKey = null;
+      const modal = document.getElementById('confirmResetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeResetSection(key) {
+      if (!key) return;
+
+      if (key === 'ALL_APP') {
+        appState = createInitialData();
+        activeOrderFilter = 'ALL';
+        appliedSearchQuery = '';
+        document.getElementById('orderSearchInput').value = '';
+        saveState();
+        renderAll();
+        showToast('সম্পূর্ণ অ্যাপ রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'ORDERS_PIPELINE' || key === 'ALL_ORDERS') {
+        appState.orders = [];
+        activeOrderFilter = 'ALL';
+        appliedSearchQuery = '';
+        document.getElementById('orderSearchInput').value = '';
+        saveState();
+        renderAll();
+        showToast('অর্ডার তালিকা রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'EXPENSES') {
+        appState.expenses = [];
+        saveState();
+        renderAll();
+        showToast('খরচের হিসাব রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'MONTHLY_FINANCE') {
+        appState.expenses = [];
+        appState.orders = [];
+        saveState();
+        renderAll();
+        showToast('মাসিক ফাইন্যান্স হিসাব রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'STORE_ALL') {
+        appState.products = [];
+        saveState();
+        renderAll();
+        showToast('স্টোরের সব পণ্য রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'STORE_PART_1') {
+        appState.products = appState.products.map((p) => ({ ...p, pieces: 0 }));
+        saveState();
+        renderAll();
+        showToast('বর্তমান স্টকের সব পণ্যের পরিমাণ রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'STORE_PART_2') {
+        appState.orders = appState.orders.filter((o) => o.status !== 'COMPLETED');
+        appState.products = appState.products.map((p) =>
+          Number(p.pieces) <= 0 ? { ...p, pieces: 1 } : p
+        );
+        saveState();
+        renderAll();
+        showToast('খালি হওয়া পণ্য ও বিক্রির হিসাব রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'STORE_DEPLETED_ITEMS') {
+        appState.products = appState.products.map((p) =>
+          Number(p.pieces) <= 0 ? { ...p, pieces: 1 } : p
+        );
+        saveState();
+        renderAll();
+        showToast('খালি হওয়া পণ্যগুলো রিস্টক করে রিসেট করা হয়েছে।');
+        return;
+      }
+
+      if (key === 'STORE_PART_3_FORM') {
+        document.getElementById('storeAddProductFormEl').reset();
+        updateNewProductPackSuggestions();
+        showToast('নতুন পণ্য যুক্ত করার ফর্ম রিসেট করা হয়েছে।');
+      }
+    }
+
+    function openNewOrderModal() {
+      populateOrderProductSelect();
+      document.getElementById('orderCustomerName').value = '';
+      document.getElementById('orderCustomerPhone').value = '';
+      document.getElementById('orderCustomerAddress').value = '';
+      document.getElementById('orderPieces').value = '1';
+      onOrderProductChange();
+
+      const modal = document.getElementById('newOrderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNewOrderModal() {
+      const modal = document.getElementById('newOrderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function populateOrderProductSelect() {
+      const select = document.getElementById('orderProductSelect');
+      const options = appState.products.map((p) => {
+        const stockNote = Number(p.pieces) > 0 ? `(স্টক: ${formatQty(p.pieces)} পিস)` : '(স্টক খালি)';
+        return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${formatBDT(p.sellPrice)} ${stockNote}</option>`;
+      });
+      options.push(`<option value="__CUSTOM__">অন্যান্য পণ্য (নিজে লিখুন)</option>`);
+      select.innerHTML = options.join('');
+    }
+
+    function onOrderProductChange() {
+      const prodId = document.getElementById('orderProductSelect').value;
+      const customWrap = document.getElementById('customProductNameWrap');
+      const pieces = Math.max(1, Number(document.getElementById('orderPieces').value) || 1);
+
+      if (prodId === '__CUSTOM__') {
+        customWrap.classList.remove('hidden');
+        document.getElementById('orderWeightKg').value = pieces;
+        document.getElementById('orderTotalAmountInput').value = pieces * 300;
+        document.getElementById('orderCostAmountInput').value = pieces * 200;
+        recalculateOrderEstimate(true);
+        return;
+      }
+
+      customWrap.classList.add('hidden');
+      const prod = appState.products.find((p) => p.id === prodId);
+      if (prod) {
+        const unitVal = Number(prod.unitValue) || 1;
+        document.getElementById('orderWeightKg').value = Number((pieces * unitVal).toFixed(2));
+        document.getElementById('orderTotalAmountInput').value = pieces * (Number(prod.sellPrice) || 0);
+        document.getElementById('orderCostAmountInput').value = pieces * (Number(prod.costPrice) || 0);
+      }
+      recalculateOrderEstimate(true);
+    }
+
+    function onOrderPiecesChange() {
+      const prodId = document.getElementById('orderProductSelect').value;
+      const pieces = Math.max(1, Number(document.getElementById('orderPieces').value) || 1);
+      if (prodId === '__CUSTOM__') {
+        document.getElementById('orderWeightKg').value = pieces;
+        recalculateOrderEstimate();
+        return;
+      }
+      const prod = appState.products.find((p) => p.id === prodId);
+      if (prod) {
+        const unitVal = Number(prod.unitValue) || 1;
+        document.getElementById('orderWeightKg').value = Number((pieces * unitVal).toFixed(2));
+        document.getElementById('orderTotalAmountInput').value = pieces * (Number(prod.sellPrice) || 0);
+        document.getElementById('orderCostAmountInput').value = pieces * (Number(prod.costPrice) || 0);
+      }
+      recalculateOrderEstimate(true);
+    }
+
+    function recalculateOrderEstimate(manualAmounts = false) {
+      const total = Number(document.getElementById('orderTotalAmountInput').value) || 0;
+      const cost = Number(document.getElementById('orderCostAmountInput').value) || 0;
+      const profit = manualAmounts ? total - cost : total - cost;
+      document.getElementById('orderEstimatedProfitPreview').textContent = formatBDT(profit);
+    }
+
+    function handleCreateOrder(event) {
+      event.preventDefault();
+
+      const customerName = document.getElementById('orderCustomerName').value.trim();
+      const phone = document.getElementById('orderCustomerPhone').value.trim();
+      const address = document.getElementById('orderCustomerAddress').value.trim();
+      const prodSelectVal = document.getElementById('orderProductSelect').value;
+      const pieces = Math.max(1, Number(document.getElementById('orderPieces').value) || 1);
+      const weightKg = Math.max(0, Number(document.getElementById('orderWeightKg').value) || 0);
+      const totalAmount = Math.max(0, Number(document.getElementById('orderTotalAmountInput').value) || 0);
+      const costTotal = Math.max(0, Number(document.getElementById('orderCostAmountInput').value) || 0);
+      const profitAmount = totalAmount - costTotal;
+
+      let productId = prodSelectVal;
+      let productName = '';
+
+      if (prodSelectVal === '__CUSTOM__') {
+        productId = 'CUSTOM';
+        productName = document.getElementById('orderCustomProductName').value.trim() || 'কাস্টম অর্গানিক পণ্য';
+      } else {
+        const prod = appState.products.find((p) => p.id === prodSelectVal);
+        productName = prod ? prod.name : 'অর্গানিক পণ্য';
+      }
+
+      const newOrder = {
+        id: `ORD-${Math.floor(5100 + Math.random() * 4899)}`,
+        date: getTodayISO(),
+        customerName,
+        phone,
+        address,
+        productId,
+        productName,
+        pieces,
+        weightKg,
+        totalAmount,
+        costTotal,
+        profitAmount,
+        status: 'NEW',
+        stockDeducted: false
+      };
+
+      appState.orders.unshift(newOrder);
+      saveState();
+      closeNewOrderModal();
+      renderAll();
+      showToast(`নতুন অর্ডার (${newOrder.id}) যুক্ত হয়েছে!`);
+    }
+
+    function advanceOrderStatus(orderId, targetStatus) {
+      const order = appState.orders.find((o) => o.id === orderId);
+      if (!order) return;
+
+      order.status = targetStatus;
+
+      if (targetStatus === 'COMPLETED' && !order.stockDeducted) {
+        const matchedProd = appState.products.find(
+          (p) => p.id === order.productId || p.name === order.productName
+        );
+        if (matchedProd) {
+          matchedProd.pieces = Math.max(0, Number(matchedProd.pieces) - Number(order.pieces || 0));
+        }
+        order.stockDeducted = true;
+      }
+
+      saveState();
+      renderAll();
+
+      if (targetStatus === 'CONFIRMED') {
+        showToast(`অর্ডার ${order.id} কনফার্ম অর্ডারে নেওয়া হয়েছে।`);
+      } else if (targetStatus === 'COMPLETED') {
+        showToast(`অর্ডার ${order.id} পার্সেল ও ডেলিভারি সম্পন্ন হয়ে কমপ্লিট অর্ডারে যুক্ত হয়েছে!`);
+      }
+    }
+
+    function deleteOrder(orderId) {
+      appState.orders = appState.orders.filter((o) => o.id !== orderId);
+      saveState();
+      renderAll();
+      showToast(`অর্ডার ${orderId} মুছে ফেলা হয়েছে।`);
+    }
+
+    function openExpenseModal() {
+      document.getElementById('expenseTitleInput').value = '';
+      document.getElementById('expenseAmountInput').value = '';
+      document.getElementById('expenseDateInput').value = getTodayISO();
+
+      const modal = document.getElementById('expenseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExpenseModal() {
+      const modal = document.getElementById('expenseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAddExpense(event) {
+      event.preventDefault();
+      const title = document.getElementById('expenseTitleInput').value.trim();
+      const amount = Math.max(0, Number(document.getElementById('expenseAmountInput').value) || 0);
+      const date = document.getElementById('expenseDateInput').value || getTodayISO();
+
+      appState.expenses.unshift({
+        id: `EXP-${Math.floor(100 + Math.random() * 899)}`,
+        title,
+        amount,
+        date
+      });
+
+      saveState();
+      closeExpenseModal();
+      renderAll();
+      showToast(`"${title}" খরচ (${formatBDT(amount)}) যুক্ত হয়েছে।`);
+    }
+
+    function deleteExpense(expId) {
+      appState.expenses = appState.expenses.filter((e) => e.id !== expId);
+      saveState();
+      renderAll();
+      showToast('খরচের এন্ট্রি মুছে ফেলা হয়েছে।');
+    }
+
+    function computeFinancialStats() {
+      const now = new Date();
+      const todayISO = getTodayISO();
+      const currentYear = String(now.getFullYear());
+      const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+      let dailyExpense = 0;
+      let monthlyExpense = 0;
+      let yearlyExpense = 0;
+      let totalExpenseAllTime = 0;
+
+      const monthMap = new Map();
+
+      const ensureMonthBucket = (yearStr, monthTwoDigit) => {
+        const key = `${yearStr}-${monthTwoDigit}`;
+        if (!monthMap.has(key)) {
+          const mIdx = Number(monthTwoDigit) - 1;
+          const mName = BENGALI_MONTHS[mIdx] || monthTwoDigit;
+          monthMap.set(key, {
+            key,
+            yearNum: Number(yearStr),
+            monthIdx: mIdx,
+            label: `${mName} ${bnFormatter.format(Number(yearStr))}`,
+            sales: 0,
+            grossProfit: 0,
+            expense: 0,
+            net: 0
+          });
+        }
+        return monthMap.get(key);
+      };
+
+      for (let m = 0; m < 12; m++) {
+        ensureMonthBucket(currentYear, String(m + 1).padStart(2, '0'));
+      }
+
+      appState.expenses.forEach((exp) => {
+        const amt = Number(exp.amount) || 0;
+        totalExpenseAllTime += amt;
+        if (exp.date === todayISO) dailyExpense += amt;
+        if ((exp.date || '').startsWith(currentMonthKey)) monthlyExpense += amt;
+        if ((exp.date || '').startsWith(`${currentYear}-`)) yearlyExpense += amt;
+
+        const parts = (exp.date || todayISO).split('-');
+        const bucket = ensureMonthBucket(parts[0] || currentYear, parts[1] || '01');
+        bucket.expense += amt;
+      });
+
+      let completedSalesTotal = 0;
+      let completedGrossProfit = 0;
+      let completedPrincipalTotal = 0;
+      let completedUnitsSold = 0;
+
+      appState.orders.forEach((ord) => {
+        if (ord.status === 'COMPLETED') {
+          const sell = Number(ord.totalAmount) || 0;
+          const profit = Number(ord.profitAmount) || 0;
+          const principal = Number(ord.costTotal) || Math.max(0, sell - profit);
+          const pcs = Number(ord.pieces) || 0;
+
+          completedSalesTotal += sell;
+          completedGrossProfit += profit;
+          completedPrincipalTotal += principal;
+          completedUnitsSold += pcs;
+
+          const parts = (ord.date || todayISO).split('-');
+          const bucket = ensureMonthBucket(parts[0] || currentYear, parts[1] || '01');
+          bucket.sales += sell;
+          bucket.grossProfit += profit;
+        }
+      });
+
+      const monthsSorted = Array.from(monthMap.values())
+        .map((m) => ({
+          ...m,
+          net: m.grossProfit - m.expense
+        }))
+        .sort((a, b) => {
+          if (b.yearNum !== a.yearNum) return b.yearNum - a.yearNum;
+          return a.monthIdx - b.monthIdx;
+        });
+
+      const netTotalProfit = completedGrossProfit - totalExpenseAllTime;
+
+      return {
+        dailyExpense,
+        monthlyExpense,
+        yearlyExpense,
+        totalExpenseAllTime,
+        completedSalesTotal,
+        completedGrossProfit,
+        completedPrincipalTotal,
+        completedUnitsSold,
+        netTotalProfit,
+        monthsSorted
+      };
+    }
+
+    function updateNewProductPackSuggestions() {
+      const unitType = document.getElementById('newProdUnitType').value;
+      const packInput = document.getElementById('newProdPackLabel');
+      const valInput = document.getElementById('newProdUnitValue');
+      const gramInput = document.getElementById('newProdGramValue');
+
+      if (unitType === 'kg') {
+        packInput.value = '১ কেজি';
+        valInput.value = 1;
+        gramInput.value = 1000;
+      } else if (unitType === 'liter') {
+        packInput.value = '১ লিটার';
+        valInput.value = 1;
+        gramInput.value = 0;
+      } else if (unitType === 'gram') {
+        packInput.value = '৫০০ গ্রাম';
+        valInput.value = 0.5;
+        gramInput.value = 500;
+      } else {
+        packInput.value = '১ পিস';
+        valInput.value = 1;
+        gramInput.value = 0;
+      }
+      recalculateNewProductProfit();
+    }
+
+    function autoFormatPackLabelFromValue(source = 'unit') {
+      const unitType = document.getElementById('newProdUnitType').value;
+      const valInput = document.getElementById('newProdUnitValue');
+      const gramInput = document.getElementById('newProdGramValue');
+      const packInput = document.getElementById('newProdPackLabel');
+
+      if (source === 'gram') {
+        const grams = Math.max(0, Number(gramInput.value) || 0);
+        if (grams > 0) {
+          valInput.value = Number((grams / 1000).toFixed(3));
+          if (unitType === 'gram' || unitType === 'kg') {
+            packInput.value = `${formatQty(grams)} গ্রাম`;
+          }
+        }
+        return;
+      }
+
+      const val = Number(valInput.value) || 0;
+      if (val > 0) {
+        if (unitType === 'liter') {
+          packInput.value = `${formatQty(val)} লিটার`;
+        } else if (unitType === 'kg') {
+          packInput.value = `${formatQty(val)} কেজি`;
+          gramInput.value = Math.round(val * 1000);
+        } else if (unitType === 'gram') {
+          const grams = Math.round(val * 1000);
+          gramInput.value = grams;
+          packInput.value = `${formatQty(grams)} গ্রাম`;
+        }
+      }
+    }
+
+    function setQuickPack(label, unitVal, unitType, gramVal = null) {
+      document.getElementById('newProdUnitType').value = unitType;
+      document.getElementById('newProdPackLabel').value = label;
+      document.getElementById('newProdUnitValue').value = unitVal;
+      document.getElementById('newProdGramValue').value =
+        gramVal !== null ? gramVal : (unitType === 'kg' ? Math.round(unitVal * 1000) : 0);
+      recalculateNewProductProfit();
+    }
+
+    function autoFormatPackLabelFromValue() {
+      const unitType = document.getElementById('newProdUnitType').value;
+      const val = Number(document.getElementById('newProdUnitValue').value) || 0;
+      const packInput = document.getElementById('newProdPackLabel');
+
+      if (val > 0) {
+        if (unitType === 'liter') {
+          packInput.value = `${formatQty(val)} লিটার`;
+        } else if (unitType === 'kg') {
+          packInput.value = `${formatQty(val)} কেজি`;
+        }
+      }
+    }
+
+    function setQuickPack(label, unitVal, unitType) {
+      document.getElementById('newProdUnitType').value = unitType;
+      document.getElementById('newProdPackLabel').value = label;
+      document.getElementById('newProdUnitValue').value = unitVal;
+      recalculateNewProductProfit();
+    }
+
+    function recalculateNewProductProfit(fromProfitInput = false) {
+      const pcs = Math.max(0, Number(document.getElementById('newProdPieces').value) || 0);
+      const cost = Math.max(0, Number(document.getElementById('newProdCostPrice').value) || 0);
+      const sell = Math.max(0, Number(document.getElementById('newProdSellPrice').value) || 0);
+      const profitPerUnitEl = document.getElementById('newProdProfitPerUnit');
+
+      let profitPerUnit = 0;
+      if (fromProfitInput) {
+        profitPerUnit = Number(profitPerUnitEl.value) || 0;
+      } else {
+        profitPerUnit = sell - cost;
+        profitPerUnitEl.value = Math.round(profitPerUnit);
+      }
+
+      const totalProfit = Math.round(profitPerUnit * pcs);
+      document.getElementById('newProdProfitLine').textContent =
+        `প্রফিট: প্রতিটিতে ${formatBDT(profitPerUnit)} • মোট ${formatQty(pcs)} পিসে ${formatBDT(totalProfit)}`;
+    }
+
+    function handleAddStoreProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('newProdName').value.trim();
+      const unitType = document.getElementById('newProdUnitType').value;
+      const packLabel = document.getElementById('newProdPackLabel').value.trim() || '১ প্যাক';
+      const pieces = Math.max(0, Number(document.getElementById('newProdPieces').value) || 0);
+      const gramValue = Math.max(0, Number(document.getElementById('newProdGramValue').value) || 0);
+      let unitValue = Math.max(0, Number(document.getElementById('newProdUnitValue').value) || 0);
+      if (unitType === 'gram' && gramValue > 0 && unitValue === 0) {
+        unitValue = Number((gramValue / 1000).toFixed(3));
+      }
+      const costPrice = Math.max(0, Number(document.getElementById('newProdCostPrice').value) || 0);
+      const sellPrice = Math.max(0, Number(document.getElementById('newProdSellPrice').value) || 0);
+
+      const newProduct = {
+        id: `PRD-${Math.floor(200 + Math.random() * 799)}`,
+        name,
+        unitType,
+        packLabel,
+        unitValue,
+        gramValue,
+        pieces,
+        costPrice,
+        sellPrice
+      };
+
+      appState.products.unshift(newProduct);
+      saveState();
+      renderAll();
+      event.target.reset();
+      updateNewProductPackSuggestions();
+      showToast(`"${name}" (${packLabel}, ${formatQty(pieces)} পিস) স্টোরে যুক্ত হয়েছে!`);
+    }
+
+    function adjustProductPieces(productId, delta) {
+      const prod = appState.products.find((p) => p.id === productId);
+      if (!prod) return;
+      prod.pieces = Math.max(0, Number(prod.pieces) + delta);
+      saveState();
+      renderAll();
+    }
+
+    function setProductPiecesDirect(productId, rawValue) {
+      const prod = appState.products.find((p) => p.id === productId);
+      if (!prod) return;
+      const cleaned = Math.max(0, Math.floor(Number(rawValue) || 0));
+      prod.pieces = cleaned;
+      saveState();
+      renderAll();
+    }
+
+    function renderStoreSection(finStats) {
+      const stockGrid = document.getElementById('storeStockGrid');
+      const depletedList = document.getElementById('depletedProductsList');
+      const variantChipsEl = document.getElementById('packVariantChips');
+
+      const inStockProducts = appState.products.filter((p) => Number(p.pieces) > 0);
+      const outOfStockProducts = appState.products.filter((p) => Number(p.pieces) <= 0);
+
+      document.getElementById('storeActiveItemsBadge').textContent = `${bnFormatter.format(inStockProducts.length)}টি পণ্য স্টকে আছে`;
+
+      const variantMap = new Map();
+      inStockProducts.forEach((prod) => {
+        const pcs = Number(prod.pieces) || 0;
+        const label = (prod.packLabel || '').trim() || 'সাধারণ প্যাক';
+        const key = `${prod.unitType}|${label}`;
+        if (!variantMap.has(key)) {
+          variantMap.set(key, {
+            label,
+            unitType: prod.unitType,
+            pieces: 0,
+            totalQty: 0
+          });
+        }
+        const entry = variantMap.get(key);
+        entry.pieces += pcs;
+        entry.totalQty += pcs * (Number(prod.unitValue) || 0);
+      });
+
+      if (variantMap.size === 0) {
+        variantChipsEl.innerHTML = `<span class="text-stone-400">বর্তমানে কোনো প্যাক স্টকে নেই</span>`;
+      } else {
+        variantChipsEl.innerHTML = Array.from(variantMap.values())
+          .map((v) => {
+            const qtySuffix =
+              v.unitType === 'liter'
+                ? ` — মোট ${formatQty(v.totalQty)} লিটার`
+                : v.unitType === 'kg'
+                ? ` — মোট ${formatQty(v.totalQty)} কেজি`
+                : '';
+            return `
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
+                ${escapeHtml(v.label)}: ${formatQty(v.pieces)} পিস${qtySuffix}
+              </span>
+            `;
+          })
+          .join('');
+      }
+
+      let totalStockCostValue = 0;
+      let totalStockExpectedProfit = 0;
+
+      if (inStockProducts.length === 0) {
+        stockGrid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-emerald-200 bg-white p-6 text-center text-sm text-stone-500">
+            বর্তমানে স্টোরে কোনো সক্রিয় পণ্য নেই। নিচের ৩য় অংশ থেকে নতুন পণ্য যুক্ত করুন।
+          </div>
+        `;
+      } else {
+        stockGrid.innerHTML = inStockProducts
+          .map((prod) => {
+            const pcs = Number(prod.pieces) || 0;
+            const uVal = Number(prod.unitValue) || 0;
+            const totalWeightKg = prod.unitType === 'kg' ? pcs * uVal : 0;
+            const totalVolumeLiter = prod.unitType === 'liter' ? pcs * uVal : 0;
+
+            const itemCostTotal = pcs * (Number(prod.costPrice) || 0);
+            const itemSellTotal = pcs * (Number(prod.sellPrice) || 0);
+            const itemProfit = itemSellTotal - itemCostTotal;
+
+            totalStockCostValue += itemCostTotal;
+            totalStockExpectedProfit += itemProfit;
+
+            let measureText = `${formatQty(pcs)} পিস`;
+            const gVal = Number(prod.gramValue) || (prod.unitType === 'gram' ? uVal * 1000 : 0);
+            if (prod.unitType === 'kg') {
+              measureText = `${formatQty(pcs)} পিস (${prod.packLabel} করে মোট ${formatQty(totalWeightKg)} কেজি)`;
+            } else if (prod.unitType === 'gram') {
+              const totalGrams = pcs * gVal;
+              measureText = `${formatQty(pcs)} পিস (${formatQty(gVal)} গ্রাম করে মোট ${formatQty(totalGrams)} গ্রাম)`;
+            } else if (prod.unitType === 'liter') {
+              measureText = `${formatQty(pcs)} পিস (${prod.packLabel} করে মোট ${formatQty(totalVolumeLiter)} লিটার)`;
+            } else {
+              measureText = `${formatQty(pcs)} পিস (${prod.packLabel})`;
+            }
+
+            return `
+              <div class="rounded-2xl bg-white border border-emerald-200/90 p-4 shadow-2xs flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="font-bold text-stone-900 text-sm sm:text-base leading-snug">${escapeHtml(prod.name)}</h4>
+                    <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950">
+                      ${escapeHtml(prod.packLabel)}
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs font-semibold text-emerald-900 bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3 py-1.5">
+                    পরিমাণ: ${measureText}
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center bg-stone-50 rounded-xl p-2.5 border border-stone-200/70">
+                  <div>
+                    <div class="text-[10px] text-stone-500">মোট ক্রয়মূল্য</div>
+                    <div class="text-xs font-bold text-stone-800">${formatBDT(itemCostTotal)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-stone-500">ক্রয়মূল্য (১টি)</div>
+                    <div class="text-xs font-bold text-amber-800">${formatBDT(prod.costPrice)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-stone-500">মোট লাভ</div>
+                    <div class="text-xs font-bold text-emerald-700">${formatBDT(itemProfit)}</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-xs text-stone-500">বিক্রয় দর: <strong class="text-stone-800">${formatBDT(prod.sellPrice)}</strong></span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="adjustProductPieces('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-sm cursor-pointer">-</button>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value="${pcs}"
+                      aria-label="${escapeHtml(prod.name)} পিস সংখ্যা"
+                      onchange="setProductPiecesDirect('${prod.id}', this.value)"
+                      onkeydown="if(event.key==='Enter'){this.blur();}"
+                      class="w-16 rounded-lg border border-emerald-300 bg-emerald-50/60 px-1.5 py-1 text-center text-xs font-extrabold text-emerald-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                    <span class="text-xs font-bold text-stone-700">পিস</span>
+                    <button type="button" onclick="adjustProductPieces('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">+</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      document.getElementById('stockBottomSummaryValue').textContent =
+        `মোট স্টকে মাল আছে: ${formatBDT(totalStockCostValue)} (ক্রয়মূল্য)`;
+      document.getElementById('stockBottomSummaryProfit').textContent =
+        `মোট প্রফিট: ${formatBDT(totalStockExpectedProfit)}`;
+
+      document.getElementById('salesTotalUnitsSold').textContent = `${formatQty(finStats.completedUnitsSold)} পিস`;
+      document.getElementById('salesTotalSoldAmount').textContent = `মোট বিক্রয়মূল্য: ${formatBDT(finStats.completedSalesTotal)}`;
+      document.getElementById('salesPrincipalSoldAmount').textContent = formatBDT(finStats.completedPrincipalTotal);
+      document.getElementById('salesTotalProfitAmount').textContent = formatBDT(finStats.completedGrossProfit);
+
+      if (outOfStockProducts.length === 0) {
+        depletedList.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-white border border-amber-200 p-4 text-xs sm:text-sm text-stone-600">
+            বর্তমানে কোনো পণ্য সম্পূর্ণ খালি হয়নি। সব পণ্য স্টকে রয়েছে।
+          </div>
+        `;
+      } else {
+        depletedList.innerHTML = outOfStockProducts
+          .map((prod) => {
+            const soldForThisProd = appState.orders
+              .filter((o) => o.status === 'COMPLETED' && (o.productId === prod.id || o.productName === prod.name))
+              .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+
+            return `
+              <div class="rounded-2xl bg-white border border-rose-200 p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-rose-900">${escapeHtml(prod.name)}</div>
+                  <div class="text-xs text-stone-500 mt-0.5">
+                    প্যাক: ${escapeHtml(prod.packLabel)} • সম্পন্ন বিক্রি: ${formatBDT(soldForThisProd)}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="adjustProductPieces('${prod.id}', 5)"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 cursor-pointer"
+                >
+                  +৫ পিস রিস্টক
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function renderOrderPipeline() {
+      const newOrders = appState.orders.filter((o) => o.status === 'NEW');
+      const confirmedOrders = appState.orders.filter((o) => o.status === 'CONFIRMED');
+      const completedOrders = appState.orders.filter((o) => o.status === 'COMPLETED');
+
+      document.getElementById('colCountNew').textContent = bnFormatter.format(newOrders.length);
+      document.getElementById('colCountConfirmed').textContent = bnFormatter.format(confirmedOrders.length);
+      document.getElementById('colCountCompleted').textContent = bnFormatter.format(completedOrders.length);
+
+      const renderCard = (ord) => {
+        let actionButtonsHtml = '';
+        if (ord.status === 'NEW') {
+          actionButtonsHtml = `
+            <button type="button" onclick="advanceOrderStatus('${ord.id}', 'CONFIRMED')" class="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition cursor-pointer">
+              কনফার্ম করুন →
+            </button>
+            <button type="button" onclick="deleteOrder('${ord.id}')" class="py-2 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 cursor-pointer" title="বাতিল">
+              ✕
+            </button>
+          `;
+        } else if (ord.status === 'CONFIRMED') {
+          actionButtonsHtml = `
+            <button type="button" onclick="advanceOrderStatus('${ord.id}', 'COMPLETED')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
+              পার্সেল ও ডেলিভারি সম্পন্ন ✓
+            </button>
+          `;
+        } else {
+          actionButtonsHtml = `
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-xl w-full justify-center">
+              ✓ পার্সেল ও ডেলিভারি সম্পন্ন
+            </span>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl bg-white border border-stone-200/90 p-3.5 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-purple-950">${escapeHtml(ord.id)}</span>
+              <span class="text-[11px] text-stone-500">${escapeHtml(formatBengaliDate(ord.date))}</span>
+            </div>
+
+            <div>
+              <div class="font-bold text-stone-900 text-sm">${escapeHtml(ord.customerName)}</div>
+              <div class="text-xs text-stone-600">📞 ${escapeHtml(ord.phone)}</div>
+              <div class="text-xs text-stone-500 mt-0.5">📍 ${escapeHtml(ord.address)}</div>
+            </div>
+
+            <div class="rounded-xl bg-stone-50 border border-stone-200/80 px-3 py-2 text-xs space-y-1">
+              <div class="font-bold text-stone-800">${escapeHtml(ord.productName)}</div>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-stone-600">
+                <span>পরিমাণ: <strong>${formatQty(ord.pieces)} পিস</strong>${Number(ord.weightKg) > 0 ? ` • <strong>${formatQty(ord.weightKg)} কেজি</strong>` : ''}</span>
+                <span class="font-extrabold text-stone-900">${formatBDT(ord.totalAmount)}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              ${actionButtonsHtml}
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('colBodyNew').innerHTML =
+        newOrders.length > 0
+          ? newOrders.map(renderCard).join('')
+          : `<div class="h-full flex items-center justify-center text-xs text-stone-500 py-10">কোনো নতুন অর্ডার নেই</div>`;
+
+      document.getElementById('colBodyConfirmed').innerHTML =
+        confirmedOrders.length > 0
+          ? confirmedOrders.map(renderCard).join('')
+          : `<div class="h-full flex items-center justify-center text-xs text-stone-500 py-10">কোনো কনফার্ম অর্ডার নেই</div>`;
+
+      document.getElementById('colBodyCompleted').innerHTML =
+        completedOrders.length > 0
+          ? completedOrders.map(renderCard).join('')
+          : `<div class="h-full flex items-center justify-center text-xs text-stone-500 py-10">এখনও কোনো কমপ্লিট অর্ডার নেই</div>`;
+    }
+
+    function renderExpensesAndFinance(finStats) {
+      const now = new Date();
+      const monthName = BENGALI_MONTHS[now.getMonth()];
+      const yearBn = bnFormatter.format(now.getFullYear());
+
+      document.getElementById('statDailyExpense').textContent = formatBDT(finStats.dailyExpense);
+      document.getElementById('statMonthlyExpense').textContent = formatBDT(finStats.monthlyExpense);
+      document.getElementById('statYearlyExpense').textContent = formatBDT(finStats.yearlyExpense);
+      document.getElementById('statCurrentMonthLabel').textContent = `${monthName} ${yearBn}`;
+      document.getElementById('statCurrentYearLabel').textContent = `সাল ${yearBn}`;
+
+      document.getElementById('statNetProfit').textContent = formatBDT(finStats.netTotalProfit);
+      document.getElementById('statGrossProfitSub').textContent =
+        `বিক্রয় লাভ ${formatBDT(finStats.completedGrossProfit)} - খরচ ${formatBDT(finStats.totalExpenseAllTime)}`;
+
+      document.getElementById('totalExpenseCountBadge').textContent = `${bnFormatter.format(appState.expenses.length)}টি এন্ট্রি`;
+
+      const expListEl = document.getElementById('recentExpensesList');
+      if (appState.expenses.length === 0) {
+        expListEl.innerHTML = `
+          <div class="col-span-full text-xs text-stone-500 py-3">
+            এখনও কোনো খরচের হিসাব যুক্ত করা হয়নি।
+          </div>
+        `;
+      } else {
+        expListEl.innerHTML = appState.expenses
+          .slice(0, 8)
+          .map(
+            (exp) => `
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-orange-200/80 px-3 py-2 text-xs">
+                <div class="min-w-0">
+                  <div class="font-bold text-stone-800 truncate">${escapeHtml(exp.title)}</div>
+                  <div class="text-[11px] text-stone-500">${escapeHtml(formatBengaliDate(exp.date))}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-extrabold text-rose-700">${formatBDT(exp.amount)}</span>
+                  <button type="button" onclick="deleteExpense('${exp.id}')" class="text-stone-400 hover:text-rose-600 font-bold cursor-pointer" title="মুছুন">✕</button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      const financeListEl = document.getElementById('monthlyFinanceList');
+      financeListEl.innerHTML = finStats.monthsSorted
+        .map((m) => {
+          const netColor = m.net >= 0 ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-rose-800 bg-rose-50 border-rose-200';
+          return `
+            <div class="rounded-2xl bg-white border border-purple-200/80 p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold text-purple-950">${escapeHtml(m.label)}</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${netColor}">
+                  ব্যালেন্স: ${formatBDT(m.net)}
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] text-stone-600 pt-0.5">
+                <div>বিক্রি: <strong class="text-stone-900">${formatBDT(m.sales)}</strong></div>
+                <div>লাভ: <strong class="text-emerald-700">${formatBDT(m.grossProfit)}</strong></div>
+                <div>খরচ: <strong class="text-rose-700">${formatBDT(m.expense)}</strong></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function setOrderFilter(filterKey) {
+      activeOrderFilter = filterKey;
+      renderAllOrdersSection();
+    }
+
+    function applyOrderSearch() {
+      appliedSearchQuery = document.getElementById('orderSearchInput').value.trim().toLowerCase();
+      renderAllOrdersSection();
+    }
+
+    function clearOrderSearch() {
+      document.getElementById('orderSearchInput').value = '';
+      appliedSearchQuery = '';
+      renderAllOrdersSection();
+    }
+
+    function renderAllOrdersSection() {
+      const allCount = appState.orders.length;
+      const newCount = appState.orders.filter((o) => o.status === 'NEW').length;
+      const confCount = appState.orders.filter((o) => o.status === 'CONFIRMED').length;
+      const compCount = appState.orders.filter((o) => o.status === 'COMPLETED').length;
+
+      document.getElementById('countTabAll').textContent = bnFormatter.format(allCount);
+      document.getElementById('countTabNew').textContent = bnFormatter.format(newCount);
+      document.getElementById('countTabConfirmed').textContent = bnFormatter.format(confCount);
+      document.getElementById('countTabCompleted').textContent = bnFormatter.format(compCount);
+
+      const tabConfigs = [
+        { key: 'ALL', activeCls: 'bg-teal-800 text-white border-teal-800', idleCls: 'bg-white text-stone-700 border-teal-200 hover:bg-teal-50' },
+        { key: 'NEW', activeCls: 'bg-amber-600 text-white border-amber-600', idleCls: 'bg-white text-stone-700 border-teal-200 hover:bg-amber-50' },
+        { key: 'CONFIRMED', activeCls: 'bg-sky-700 text-white border-sky-700', idleCls: 'bg-white text-stone-700 border-teal-200 hover:bg-sky-50' },
+        { key: 'COMPLETED', activeCls: 'bg-emerald-700 text-white border-emerald-700', idleCls: 'bg-white text-stone-700 border-teal-200 hover:bg-emerald-50' }
+      ];
+
+      tabConfigs.forEach((t) => {
+        const btn = document.getElementById(`filterTab-${t.key}`);
+        btn.className = `px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 cursor-pointer ${
+          activeOrderFilter === t.key ? t.activeCls : t.idleCls
+        }`;
+      });
+
+      const filtered = appState.orders.filter((ord) => {
+        const matchesStatus = activeOrderFilter === 'ALL' || ord.status === activeOrderFilter;
+        if (!matchesStatus) return false;
+
+        if (!appliedSearchQuery) return true;
+        const haystack = [
+          ord.id,
+          ord.customerName,
+          ord.phone,
+          ord.address,
+          ord.productName
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(appliedSearchQuery);
+      });
+
+      const filterLabelMap = {
+        ALL: 'সকল অর্ডার',
+        NEW: 'নতুন অর্ডার',
+        CONFIRMED: 'কনফার্ম অর্ডার',
+        COMPLETED: 'সম্পন্ন অর্ডার'
+      };
+
+      const searchSuffix = appliedSearchQuery ? ` • সার্চ: "${appliedSearchQuery}"` : '';
+      document.getElementById('filterSummaryText').innerHTML =
+        `নির্বাচিত ক্যাটাগরি: <strong>${filterLabelMap[activeOrderFilter]}</strong>${escapeHtml(searchSuffix)} — মোট দেখাচ্ছে: <strong>${bnFormatter.format(filtered.length)}টি</strong> অর্ডার (মোট অর্ডার: ${bnFormatter.format(allCount)}টি, নতুন: ${bnFormatter.format(newCount)}টি, কনফার্ম: ${bnFormatter.format(confCount)}টি, সম্পন্ন: ${bnFormatter.format(compCount)}টি)`;
+
+      const tbody = document.getElementById('allOrdersTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-sm text-stone-500">
+              এই ফিল্টার বা সার্চের সাথে মিলে এমন কোনো অর্ডার পাওয়া যায়নি।
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const statusBadge = (st) => {
+        if (st === 'NEW') {
+          return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">নতুন অর্ডার</span>`;
+        }
+        if (st === 'CONFIRMED') {
+          return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900">কনফার্ম অর্ডার</span>`;
+        }
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">সম্পন্ন অর্ডার</span>`;
+      };
+
+      tbody.innerHTML = filtered
+        .map((ord) => {
+          let rowActionHtml = '';
+          if (ord.status === 'NEW') {
+            rowActionHtml = `
+              <button type="button" onclick="advanceOrderStatus('${ord.id}', 'CONFIRMED')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                কনফার্ম
+              </button>
+            `;
+          } else if (ord.status === 'CONFIRMED') {
+            rowActionHtml = `
+              <button type="button" onclick="advanceOrderStatus('${ord.id}', 'COMPLETED')" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                সম্পন্ন করুন
+              </button>
+            `;
+          }
+
+          return `
+            <tr class="hover:bg-teal-50/40 transition">
+              <td class="py-3.5 px-4 align-top">
+                <div class="font-extrabold text-purple-950">${escapeHtml(ord.id)}</div>
+                <div class="text-xs text-stone-500">${escapeHtml(formatBengaliDate(ord.date))}</div>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                <div class="font-bold text-stone-900">${escapeHtml(ord.customerName)}</div>
+                <div class="text-xs text-stone-600">${escapeHtml(ord.phone)}</div>
+                <div class="text-xs text-stone-500 max-w-[220px]">${escapeHtml(ord.address)}</div>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                <div class="font-bold text-stone-800">${escapeHtml(ord.productName)}</div>
+                <div class="text-xs text-stone-600 mt-0.5">
+                  ${formatQty(ord.pieces)} পিস${Number(ord.weightKg) > 0 ? ` • ${formatQty(ord.weightKg)} কেজি` : ''}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                <div class="font-extrabold text-stone-900">${formatBDT(ord.totalAmount)}</div>
+                <div class="text-xs font-semibold text-emerald-700">লাভ: ${formatBDT(ord.profitAmount)}</div>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                ${statusBadge(ord.status)}
+              </td>
+              <td class="py-3.5 px-4 align-top text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  ${rowActionHtml}
+                  <button type="button" onclick="deleteOrder('${ord.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer" title="ডিলিট">
+                    মুছুন
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function openStatementModal() {
+      const finStats = computeFinancialStats();
+      const newCount = appState.orders.filter((o) => o.status === 'NEW').length;
+      const confCount = appState.orders.filter((o) => o.status === 'CONFIRMED').length;
+      const compCount = appState.orders.filter((o) => o.status === 'COMPLETED').length;
+
+      const bodyEl = document.getElementById('statementModalBody');
+      bodyEl.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+            <div class="text-[11px] text-amber-900 font-semibold">নতুন অর্ডার</div>
+            <div class="text-lg font-extrabold text-amber-950">${bnFormatter.format(newCount)}টি</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+            <div class="text-[11px] text-sky-900 font-semibold">কনফার্ম অর্ডার</div>
+            <div class="text-lg font-extrabold text-sky-950">${bnFormatter.format(confCount)}টি</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="text-[11px] text-emerald-900 font-semibold">কমপ্লিট অর্ডার</div>
+            <div class="text-lg font-extrabold text-emerald-950">${bnFormatter.format(compCount)}টি</div>
+          </div>
+          <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3">
+            <div class="text-[11px] text-purple-900 font-semibold">নিট মোট প্রফিট</div>
+            <div class="text-lg font-extrabold text-purple-950">${formatBDT(finStats.netTotalProfit)}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3">
+            <div class="text-[11px] text-stone-500">মোট বিক্রি</div>
+            <div class="text-lg font-extrabold text-forest-900">${formatBDT(finStats.completedSalesTotal)}</div>
+          </div>
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3">
+            <div class="text-[11px] text-stone-500">মোট খরচ</div>
+            <div class="text-lg font-extrabold text-rose-700">${formatBDT(finStats.totalExpenseAllTime)}</div>
+          </div>
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3">
+            <div class="text-[11px] text-stone-500">নিট প্রফিট</div>
+            <div class="text-lg font-extrabold text-earth-600">${formatBDT(finStats.netTotalProfit)}</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 overflow-hidden">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-stone-100 text-stone-700">
+              <tr>
+                <th class="py-2.5 px-3">আইডি</th>
+                <th class="py-2.5 px-3">কাস্টমার</th>
+                <th class="py-2.5 px-3">পণ্য</th>
+                <th class="py-2.5 px-3">টাকা</th>
+                <th class="py-2.5 px-3">অবস্থা</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              ${
+                appState.orders.length > 0
+                  ? appState.orders
+                      .map(
+                        (o) => `
+                          <tr>
+                            <td class="py-2 px-3 font-bold">${escapeHtml(o.id)}</td>
+                            <td class="py-2 px-3">${escapeHtml(o.customerName)} (${escapeHtml(o.phone)})</td>
+                            <td class="py-2 px-3">${escapeHtml(o.productName)} (${formatQty(o.pieces)} পিস)</td>
+                            <td class="py-2 px-3 font-bold">${formatBDT(o.totalAmount)}</td>
+                            <td class="py-2 px-3">${o.status === 'NEW' ? 'নতুন' : o.status === 'CONFIRMED' ? 'কনফার্ম' : 'কমপ্লিট'}</td>
+                          </tr>
+                        `
+                      )
+                      .join('')
+                  : `<tr><td colspan="5" class="py-4 text-center text-stone-400">কোনো অর্ডার নেই</td></tr>`
+              }
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const modal = document.getElementById('statementModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStatementModal() {
+      const modal = document.getElementById('statementModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderAll() {
+      document.getElementById('currentDateText').textContent = formatBengaliDate(getTodayISO());
+      const finStats = computeFinancialStats();
+      renderOrderPipeline();
+      renderExpensesAndFinance(finStats);
+      renderAllOrdersSection();
+      renderStoreSection(finStats);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNewProductPackSuggestions();
+      renderAll();
+    });
+  </script data parmanently saved>
+</body>
+</html>
